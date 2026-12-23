@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.benthepythondev00/apihub-x402-mcp-kit",
+  "title": "APIHub x402 MCP Kit: x402 Call Template and Real Estate MCP Server",
+  "description": "x402 call template and 3-tool MCP server for APIHub real estate listings (20 free calls/month).",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/benthepythondev00/apihub-x402-mcp-kit",
+    "source": "github"
+  },
+  "websiteUrl": "https://listingrail.com/apihub/",
+  "icons": [
+    {
+      "src": "https://listingrail.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tools": [
+        "search_rental_listings",
+        "search_homes_for_sale",
+        "search_airbnb_stays"
+      ],
+      "listing": "https://apihub.io/marketplace/real-estate-listings-data",
+      "documentationUrl": "https://listingrail.com/apihub/",
+      "pricing": {
+        "freeTierMonthlyLimit": 20,
+        "search_rental_listings": "$0.004089/request",
+        "search_homes_for_sale": "$0.002445/request",
+        "search_airbnb_stays": "$0.001867/request"
+      },
+      "auth": {
+        "env": "APIHUB_API_KEY",
+        "header": "Authorization",
+        "format": "Bearer ahk_..."
+      },
+      "x402": {
+        "creditsPurchaseUrl": "https://api.apihub.io/v1/credits/purchase",
+        "version": 1,
+        "network": "base",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "minimumMicrodollars": 5000000
+      }
+    }
+  }
+}

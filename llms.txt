@@ -1,0 +1,17 @@
+# APIHub x402 MCP Kit
+
+> Working x402 call template and minimal MCP wrapper for the APIHub Real Estate Listings API (Zillow, Zumper and Airbnb endpoints, 20 free calls per month).
+
+## Start here
+- [README](README.md): setup, curl, @x402/fetch, @apihubio/cli and MCP examples with live verification dates.
+- [Examples](examples/curl.sh): runnable curl call to Zumper rental listings.
+- [x402 payment script](x402/pay-and-call.mjs): @x402/fetch credit top-up at APIHub's x402 v1 challenge, then listing call.
+- [MCP server](server.py): stdio MCP server with 3 tools over the listing.
+- [server.json](server.json): Official MCP Registry manifest (2025-12-11 schema).
+- [Free sample response](examples/sample-response.json): real 2-row Zumper response captured on 2026-12-23 with a free-tier call.
+
+## Live surfaces
+- APIHub listing: https://apihub.io/marketplace/real-estate-listings-data
+- Full catalogue docs: https://listingrail.com/apihub/
+- Hosted full-catalogue MCP: https://listingrail.com/apihub/mcp
+- APIHub docs: https://apihub.io/llms.txt

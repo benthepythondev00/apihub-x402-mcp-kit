@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install x402 example dependencies
+        run: cd x402 && npm install --no-audit --no-fund
+      - name: Run Python bundle and MCP tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Run x402 mock flow test
+        run: node tests/test_x402_flow.mjs
+      - name: Check dry-run examples
+        run: |
+          bash examples/curl.sh --dry-run
+          bash examples/cli-call.sh --dry-run
+          node x402/pay-and-call.mjs --dry-run
